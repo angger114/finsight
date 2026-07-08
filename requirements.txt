@@ -1,0 +1,15 @@
+# FinSight AI - local tooling dependencies
+# (AWS-side services use their own managed runtimes; these are for your laptop.)
+
+# --- dataset download + preparation ---
+pandas>=2.0
+scikit-learn>=1.3
+kagglehub>=0.3          # recommended real-dataset downloader
+kaggle>=1.6             # alternative: kaggle CLI/API (needs ~/.kaggle/kaggle.json)
+pyarrow>=14.0           # parquet read for local checks
+
+# --- optional offline practice trainer (train_local.py) ---
+xgboost>=2.0
+
+# --- streaming producer (transaction_producer.py) ---
+boto3>=1.34

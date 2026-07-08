@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinSight AI — History &amp; Analytics</title>
+<script src="config.js"></script>
+<style>
+  :root{--bg:#0f172a;--panel:#1e293b;--muted:#94a3b8;--line:#334155;
+        --accent:#38bdf8;--low:#22c55e;--med:#f59e0b;--high:#ef4444;--text:#e2e8f0;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);
+       color:var(--text);line-height:1.5}
+  header{padding:20px 28px;border-bottom:1px solid var(--line);display:flex;
+         align-items:center;justify-content:space-between}
+  header h1{font-size:20px;margin:0}
+  nav a{color:var(--accent);text-decoration:none;margin-left:18px;font-size:14px}
+  main{max-width:960px;margin:28px auto;padding:0 20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        padding:22px;margin-bottom:22px}
+  h2{font-size:16px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  .pill{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+  .LOW{background:rgba(34,197,94,.15);color:var(--low)}
+  .MEDIUM{background:rgba(245,158,11,.15);color:var(--med)}
+  .HIGH{background:rgba(239,68,68,.15);color:var(--high)}
+  button{background:var(--accent);color:#04202e;border:none;border-radius:8px;
+         padding:9px 18px;font-weight:600;cursor:pointer}
+  .muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>FinSight&nbsp;AI</h1></div>
+  <nav><a href="index.html">Score</a><a href="history.html">History &amp; Analytics</a></nav>
+</header>
+<main>
+  <div class="card">
+    <h2>Recent predictions</h2>
+    <button onclick="load()">Refresh</button>
+    <div class="muted" id="status" style="margin-top:10px"></div>
+    <table style="margin-top:12px">
+      <thead><tr><th>Transaction</th><th>Score</th><th>Risk</th><th>Amount</th><th>Time</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Warehouse analytics (Redshift)</h2>
+    <div id="analytics" class="muted">Loading…</div>
+  </div>
+</main>
+<script>
+  async function api(path){
+    const cfg = window.FINSIGHT_CONFIG || {};
+    const r = await fetch(cfg.API_BASE_URL + path, {headers:{'x-api-key':cfg.API_KEY}});
+    return r.json();
+  }
+  function pill(l){return '<span class="pill '+l+'">'+l+'</span>';}
+  async function load(){
+    document.getElementById('status').textContent='Loading…';
+    try{
+      const data = await api('/history?analytics=true&limit=25');
+      const rows = (data.records||[]).map(r=>
+        `<tr><td>${r.txn_id||''}</td><td>${Number(r.fraud_score||0).toFixed(4)}</td>
+             <td>${pill(r.risk_level||'LOW')}</td><td>${r.amount||''}</td>
+             <td>${r.prediction_timestamp||''}</td></tr>`).join('');
+      document.getElementById('rows').innerHTML = rows || '<tr><td colspan=5 class=muted>No records yet.</td></tr>';
+      document.getElementById('status').textContent = (data.records||[]).length+' record(s).';
+      const a = data.analytics;
+      if(a){
+        let html='';
+        if(a.amount_risk){html+='<b>Fraud rate by amount band</b><br>'+
+          a.amount_risk.map(x=>`${x.amount_bucket}: ${x.fraud_rate_pct}% (${x.fraud_tx}/${x.total_tx})`).join('<br>')+'<br><br>';}
+        if(a.fraud_stats){html+='<b>Served predictions by risk</b><br>'+
+          a.fraud_stats.map(x=>`${x.risk_level}: ${x.total_predictions} (avg score ${x.avg_score})`).join('<br>');}
+        document.getElementById('analytics').innerHTML = html || 'No analytics yet.';
+      } else {
+        document.getElementById('analytics').textContent =
+          data.analytics_error || 'Analytics unavailable.';
+      }
+    }catch(e){ document.getElementById('status').textContent='Request failed: '+e.message; }
+  }
+  load();
+</script>
+</body>
+</html>
