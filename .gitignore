@@ -1,0 +1,68 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.Python
+build/
+dist/
+*.egg
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Environment / secrets ---
+.env
+.env.*
+*.pem
+*.key
+.kaggle/
+kaggle.json
+credentials.json
+.aws/
+
+# --- Datasets / model artifacts ---
+data/raw/
+data/processed/
+*.csv
+!data/sample/*.csv
+*.parquet
+*.zip
+*.tar.gz
+*.model
+*.pkl
+*.joblib
+model/
+model.tar.gz
+
+# --- SageMaker local run artifacts ---
+sagemaker/*.tar.gz
+sagemaker/output/
+
+# --- AWS Lambda packaging ---
+lambda/**/package/
+lambda/**/*.zip
+
+# --- Node / frontend ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.parcel-cache/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
