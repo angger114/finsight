@@ -69,8 +69,6 @@ finsight/
 │   ├── index.html                  # analyst scoring page
 │   ├── history.html                # history + warehouse analytics
 │   └── config.js                   # API base URL + API key
-├── scoring/
-│   └── marking_scheme.md           # grading rubric (measurement-based)
 ├── requirements.txt
 └── README.md
 ```
@@ -108,14 +106,7 @@ Because frauds are only 0.172% of rows, the model uses
 8. `python sagemaker/batch_transform.py` for bulk scoring.
 9. Deploy the three Lambdas + API Gateway; test `/score`, `/history`, `/health`.
 10. Create the EventBridge weekly retrain rule.
-11. (Bonus) Deploy `frontend/` to AWS Amplify.
+11. Deploy `frontend/` to AWS Amplify.
 
-Full, graded specifications are in the module document PDF.
 
 ---
-
-## Notes for AWS Academy
-* Use the **`LabRole`** IAM role for every service (do not create new roles).
-  For EC2, use **`LabInstanceProfile`**.
-* Prefix **every** resource with `finsight-` — judges only review prefixed resources.
-* Delete the SageMaker endpoint immediately after testing to avoid idle charges.
