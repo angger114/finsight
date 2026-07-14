@@ -1,7 +1,6 @@
 # FinSight AI — Real-Time Transaction Analytics & Fraud Detection
 
-This repository is the code base for the FinSight AI practice module. It builds an
-end-to-end, cloud-native fraud-detection platform on AWS: streaming + batch
+This repository builds an end-to-end, cloud-native fraud-detection platform on AWS: streaming + batch
 ingestion into a governed S3 data lake, SQL analytics on Athena + Redshift, a
 governed SageMaker training pipeline (with Model Registry approval gate),
 real-time + batch inference, a dual-write operational/analytics store, automated
@@ -9,8 +8,7 @@ weekly retraining, and an analyst dashboard.
 
 ---
 
-## ⚠️ Dataset — REAL, not synthetic
-
+## Dataset
 This module uses the **real** *Credit Card Fraud Detection* dataset released by
 **Worldline and the ULB (Université Libre de Bruxelles) Machine Learning Group**.
 
