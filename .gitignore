@@ -66,3 +66,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+scoring/
+docs/
+architecture/

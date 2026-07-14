@@ -1,8 +1,5 @@
 # FinSight AI — Real-Time Transaction Analytics & Fraud Detection
 
-**LKS NASIONAL 2026 · Cloud Computing · Module C — Cloud AI, Data & Analytics**
-Platform: **AWS Academy Learner Lab** · Region: **us-east-1 (N. Virginia)** · Weight: **40%**
-
 This repository is the code base for the FinSight AI practice module. It builds an
 end-to-end, cloud-native fraud-detection platform on AWS: streaming + batch
 ingestion into a governed S3 data lake, SQL analytics on Athena + Redshift, a
